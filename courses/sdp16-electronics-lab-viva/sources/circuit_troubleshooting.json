@@ -1,0 +1,17 @@
+[
+  {
+    "page": 1,
+    "topic": "Voltage Divider & Loading",
+    "content": "An unloaded voltage divider outputs Vout = Vin * R2 / (R1 + R2). If the connected load resistance RL is not much larger than R2 (rule of thumb RL >= 10 * R2), the load lowers effective resistance and causes voltage sag."
+  },
+  {
+    "page": 2,
+    "topic": "RC Time Constant",
+    "content": "For a series RC circuit, the time constant is tau = R * C. A capacitor charges to 63.2% of supply voltage in 1 tau and reaches roughly 99.3% (considered fully charged) after 5 tau."
+  },
+  {
+    "page": 3,
+    "topic": "Decoupling Capacitors",
+    "content": "Place a 0.1 uF ceramic decoupling capacitor close to each IC Vcc and GND pin to suppress high-frequency switching noise and prevent erratic logic resets."
+  }
+]

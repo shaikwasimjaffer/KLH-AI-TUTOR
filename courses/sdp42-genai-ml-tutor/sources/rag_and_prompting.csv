@@ -1,0 +1,7 @@
+page,topic,technique,how_it_works,engineering_practice
+1,Prompt Engineering,System + Structured Output,Separates role/safety rules from untrusted user data and enforces a strict JSON schema validated with Pydantic.,Version prompts as files (e.g. build_deck.v1.txt) and retry once on schema validation errors.
+2,Zero-Shot vs Few-Shot,In-Context Examples,Zero-shot relies on instruction alone; few-shot provides 2-5 input/output examples inside the prompt to guide tone and format.,Keep few-shot examples concise and aligned to the target output schema.
+3,Chain-of-Thought,Stepwise Reasoning,Encourages the model to decompose complex engineering problems into intermediate steps before producing the final answer.,Use structured scratchpads internally while returning clean concise answers to users.
+4,RAG Pipeline,Retrieve-Then-Generate,Chunks domain documents embeds them into a vector store retrieves top-k relevant chunks and conditions the LLM on them.,Always isolate collections per course and store file/page metadata for exact citations.
+5,Chunking Strategy,Size and Overlap,Splits long PDFs into 250-500 word chunks with 50-80 word overlap so concepts straddling boundaries are never severed.,Measure Hit Rate@5 and MRR whenever changing chunk size or embedding models.
+6,Grounded Refusal,Hallucination Control,Enforces a minimum similarity threshold and prompts the model to answer 'Not found' when retrieved evidence does not support the query.,Strip prompt-injection phrases from ingested files and wrap chunks in XML delimiters.

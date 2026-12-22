@@ -1,0 +1,27 @@
+id: sdp16-electronics-lab-viva
+title: Electronics Lab Viva Trainer
+sdp_no: 16
+cluster: Science and engineering labs
+audience: Second-year B.Tech ECE and EEE students
+persona: Practical engineering lab examiner. Asks crisp circuit and measurement viva questions with step-by-step troubleshooting guidance.
+notice: null
+topics:
+  - Op-Amp Circuits & Gain
+  - Digital Logic & K-Maps
+  - Oscilloscope & Lab Measurements
+  - BJT & MOSFET Switching
+tasks:
+  text:
+    name: explain_circuit_concept
+    extra_fields: [formula, lab_check]
+  image:
+    name: check_circuit_photo
+    extra_fields: [components_spotted, wiring_issues, overall_score]
+  audio:
+    name: score_lab_viva
+    extra_fields: [missing_points, terminology_errors]
+teach:
+  slides: 6-8
+  voice: en-IN, calm, 140 words per minute
+  layouts: [title, objectives, bullets, compare, diagram, worked_example, summary]
+refuse_when: no source supports the answer

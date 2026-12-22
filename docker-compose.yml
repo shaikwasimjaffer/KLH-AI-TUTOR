@@ -1,0 +1,279 @@
+services:
+  # ---------------------------------------------------------------------------
+  # 1. API Gateway — ONLY container publishing a port to the host/network
+  # ---------------------------------------------------------------------------
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - AUTH_SERVICE_URL=http://auth:8001
+      - RAG_SERVICE_URL=http://rag:8002
+      - TEACH_SERVICE_URL=http://teach:8003
+      - TTS_SERVICE_URL=http://tts:8004
+      - PRACTICE_SERVICE_URL=http://practice:8005
+      - WEB_SERVICE_URL=http://web:80
+      - CHROMA_URL=http://chromadb:8000
+      - OLLAMA_URL=http://ollama:11434
+      - MONGO_URI=mongodb://mongodb:27017
+      - COURSES_DIR=/courses
+      - PROMPTS_DIR=/prompts
+      - MEDIA_DIR=/media
+    volumes:
+      - ./courses:/courses
+      - ./prompts:/prompts:ro
+      - media_data:/media:ro
+    depends_on:
+      - auth
+      - rag
+      - teach
+      - tts
+      - practice
+      - web
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # 2. React + Vite Web App (internal only, served via gateway)
+  # ---------------------------------------------------------------------------
+  web:
+    build:
+      context: services/web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  # ---------------------------------------------------------------------------
+  # 3. Auth Service (JWT access 15m + refresh 7d, bcrypt)
+  # ---------------------------------------------------------------------------
+  auth:
+    build:
+      context: .
+      dockerfile: services/auth/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - COURSES_DIR=/courses
+    volumes:
+      - ./courses:/courses:ro
+    expose:
+      - "8001"
+    depends_on:
+      - mongodb
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # 4. RAG Service (Module 2 — ingest, ChromaDB, citations, refusal, eval)
+  # ---------------------------------------------------------------------------
+  rag:
+    build:
+      context: .
+      dockerfile: services/rag/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - CHROMA_URL=http://chromadb:8000
+      - OLLAMA_URL=http://ollama:11434
+      - COURSES_DIR=/courses
+      - PROMPTS_DIR=/prompts
+    volumes:
+      - ./courses:/courses
+      - ./prompts:/prompts:ro
+    expose:
+      - "8002"
+    depends_on:
+      - mongodb
+      - chromadb
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # 5. Teach Mode Service (Module 1 — plan, deck JSON, fact-check, PPTX, player)
+  # ---------------------------------------------------------------------------
+  teach:
+    build:
+      context: .
+      dockerfile: services/teach/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - RAG_SERVICE_URL=http://rag:8002
+      - TTS_SERVICE_URL=http://tts:8004
+      - OLLAMA_URL=http://ollama:11434
+      - COURSES_DIR=/courses
+      - PROMPTS_DIR=/prompts
+      - MEDIA_DIR=/media
+    volumes:
+      - ./courses:/courses:ro
+      - ./prompts:/prompts:ro
+      - media_data:/media
+    expose:
+      - "8003"
+    depends_on:
+      - mongodb
+      - rag
+      - tts
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # 6. TTS Worker (Stateless — supports: docker compose up -d --scale tts=2)
+  # ---------------------------------------------------------------------------
+  tts:
+    build:
+      context: .
+      dockerfile: services/tts/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - MEDIA_DIR=/media
+    volumes:
+      - media_data:/media
+    expose:
+      - "8004"
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # 7. Practice Service (Module 3 — image check, STT, spoken score, quiz, viva, progress)
+  # ---------------------------------------------------------------------------
+  practice:
+    build:
+      context: .
+      dockerfile: services/practice/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - RAG_SERVICE_URL=http://rag:8002
+      - OLLAMA_URL=http://ollama:11434
+      - COURSES_DIR=/courses
+      - PROMPTS_DIR=/prompts
+      - MEDIA_DIR=/media
+    volumes:
+      - ./courses:/courses:ro
+      - ./prompts:/prompts:ro
+      - media_data:/media
+    expose:
+      - "8005"
+    depends_on:
+      - mongodb
+      - rag
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8005/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # 8. Ollama (Offline LLM container — Module 4)
+  # ---------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    expose:
+      - "11434"
+    networks:
+      - klh_net
+
+  # ---------------------------------------------------------------------------
+  # 9. ChromaDB Vector Store (1 collection per course)
+  # ---------------------------------------------------------------------------
+  chromadb:
+    image: chromadb/chroma:0.6.3
+    restart: unless-stopped
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    volumes:
+      - chroma_data:/chroma/chroma
+    expose:
+      - "8000"
+    networks:
+      - klh_net
+
+  # ---------------------------------------------------------------------------
+  # 10. MongoDB (Users, chunks metadata, lessons, attempts, traces, kill switch)
+  # ---------------------------------------------------------------------------
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    expose:
+      - "27017"
+    networks:
+      - klh_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo_data:
+  chroma_data:
+  media_data:
+  ollama_data:
+
+networks:
+  klh_net:
+    driver: bridge

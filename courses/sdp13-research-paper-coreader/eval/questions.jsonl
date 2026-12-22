@@ -1,0 +1,12 @@
+{"question": "What are the three passes in the effective AI paper reading method?", "expected_file": "reading_ai_papers_guide.txt", "expected_page": 1}
+{"question": "What is the purpose of an ablation study in an ML paper?", "expected_file": "reading_ai_papers_guide.txt", "expected_page": 2}
+{"question": "What red flag should you check in benchmark comparison tables?", "expected_file": "reading_ai_papers_guide.txt", "expected_page": 2}
+{"question": "What details must be reported for an engineering paper to be reproducible?", "expected_file": "reading_ai_papers_guide.txt", "expected_page": 3}
+{"question": "What should you trace first when reading a model architecture diagram?", "expected_file": "figures_and_plots_checklist.csv", "expected_page": 1}
+{"question": "What red flag should you watch for in training loss curves?", "expected_file": "figures_and_plots_checklist.csv", "expected_page": 2}
+{"question": "What does a Latency vs Accuracy Pareto plot help engineers choose?", "expected_file": "figures_and_plots_checklist.csv", "expected_page": 4}
+{"question": "What axes are used in scaling law plots?", "expected_file": "figures_and_plots_checklist.csv", "expected_page": 3}
+{"question": "Why did replacing RNNs with self-attention improve Transformer training?", "expected_file": "landmark_ai_concepts.json", "expected_page": 1}
+{"question": "How does RAG update facts without retraining the entire LLM?", "expected_file": "landmark_ai_concepts.json", "expected_page": 2}
+{"question": "Why should you always inspect the Limitations section of a paper?", "expected_file": "landmark_ai_concepts.json", "expected_page": 3}
+{"question": "What must be included when citing an AI research paper?", "expected_file": "reading_ai_papers_guide.txt", "expected_page": 3}

@@ -1,0 +1,12 @@
+{"question": "Why do Transformers divide QK^T by sqrt(d_k) in scaled dot-product attention?", "expected_file": "transformers_and_llms.txt", "expected_page": 2}
+{"question": "What does a causal mask do in decoder-only LLMs?", "expected_file": "transformers_and_llms.txt", "expected_page": 2}
+{"question": "How do Transformers preserve token order if self-attention is permutation-invariant?", "expected_file": "transformers_and_llms.txt", "expected_page": 3}
+{"question": "How does KV Cache reduce latency during autoregressive text generation?", "expected_file": "transformers_and_llms.txt", "expected_page": 4}
+{"question": "When should you use Temperature = 0 versus higher temperature?", "expected_file": "transformers_and_llms.txt", "expected_page": 4}
+{"question": "Why should chunking include overlap between adjacent chunks in RAG?", "expected_file": "rag_and_prompting.csv", "expected_page": 5}
+{"question": "What is the difference between zero-shot and few-shot prompting?", "expected_file": "rag_and_prompting.csv", "expected_page": 2}
+{"question": "How do you prevent hallucinations when no retrieved chunk supports the answer?", "expected_file": "rag_and_prompting.csv", "expected_page": 6}
+{"question": "How can you diagnose overfitting from training and validation loss curves?", "expected_file": "lora_and_evaluation.json", "expected_page": 1}
+{"question": "What is the formula for F1 score in terms of Precision and Recall?", "expected_file": "lora_and_evaluation.json", "expected_page": 2}
+{"question": "How does LoRA reduce trainable parameters when fine-tuning an LLM?", "expected_file": "lora_and_evaluation.json", "expected_page": 3}
+{"question": "What is the difference between Hit Rate@5 and MRR in RAG evaluation?", "expected_file": "lora_and_evaluation.json", "expected_page": 5}

@@ -1,0 +1,27 @@
+--- PAGE 1 ---
+# Ideal Operational Amplifier (Op-Amp) Rules
+
+An operational amplifier (such as the IC 741 or TL072) is a high-gain differential voltage amplifier. With negative feedback, circuit analysis follows two golden rules:
+1. Infinite input impedance: zero current enters the inverting (-) or non-inverting (+) input terminals.
+2. Virtual short: feedback drives the differential voltage V+ - V- close to 0 V, so V- equals V+.
+
+Inverting amplifier closed-loop gain: Av = -Rf / Rin (180-degree phase shift).
+Non-inverting amplifier closed-loop gain: Av = 1 + (Rf / Rin) (in phase with input).
+
+--- PAGE 2 ---
+# Digital Logic Gates and Karnaugh Maps (K-Maps)
+
+Boolean algebra simplifies logic circuits to reduce gate count, propagation delay, and power. A Karnaugh Map (K-Map) organizes truth-table minterms in Gray-code order so adjacent cells differ by only one bit.
+
+K-Map grouping rules:
+- Group adjacent 1s in powers of two (1, 2, 4, 8, 16).
+- Wrap-around grouping is allowed across opposite edges and corners.
+- Always form the largest possible groups and overlap only when covering an ungrouped 1.
+- A universal gate (NAND or NOR) can implement any Boolean function without other gate types.
+
+--- PAGE 3 ---
+# BJT vs MOSFET Switching Basics
+
+A Bipolar Junction Transistor (BJT) is a current-controlled device (collector current Ic depends on base current Ib via beta). It operates in cutoff, active (amplification), or saturation (closed switch).
+
+A MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor) is a voltage-controlled device controlled by gate-to-source voltage Vgs. Because the gate is insulated by silicon dioxide, steady-state gate current is nearly zero, giving high efficiency in digital logic and power switching.

@@ -1,0 +1,53 @@
+--- PAGE 1 ---
+# Database Normalisation: 1NF to 3NF
+
+Normalisation is the systematic process of organizing relational database tables to reduce data redundancy and prevent update, insertion, and deletion anomalies. Good relational design ensures each table represents one clear entity or relationship.
+
+Update anomaly: when the same department location is stored across multiple employee rows, changing it in one row but not others leaves inconsistent data.
+Insertion anomaly: when a new course cannot be added until at least one student enrolls in it because both are stored in the same table.
+Deletion anomaly: when deleting the last student row in a course accidentally erases the course title and faculty name.
+
+--- PAGE 2 ---
+# First Normal Form (1NF)
+
+First normal form asks one fundamental rule: every cell in a table must hold a single atomic value, not a list or repeating group.
+
+Rules for 1NF:
+- Atomic values only: one value per cell (split comma-separated phone numbers into separate rows or a child table).
+- No repeating groups such as Phone1, Phone2, Phone3 columns.
+- Every row must be uniquely identifiable with a primary key.
+- All values in a column must share the same domain (data type).
+
+Example violation: Student(ID=101, Name='Asha', Phones='9876543210, 9123456789').
+Fixed 1NF: separate rows in StudentPhone(ID=101, Phone='9876543210') and (ID=101, Phone='9123456789').
+
+--- PAGE 3 ---
+# Second Normal Form (2NF)
+
+A table is in Second Normal Form (2NF) if it is already in 1NF and every non-key attribute depends on the ENTIRE primary key, meaning no partial dependency exists.
+
+Partial dependency happens only when a table has a composite primary key (two or more columns) and a non-key attribute depends on just one part of that key.
+
+Example violation: Enrollment(StudentID, CourseID, StudentName, CourseTitle, Grade).
+The primary key is (StudentID, CourseID). StudentName depends only on StudentID, and CourseTitle depends only on CourseID. Grade depends on the full key (StudentID, CourseID).
+
+Fixed 2NF: split into three tables:
+- Student(StudentID, StudentName)
+- Course(CourseID, CourseTitle)
+- Enrollment(StudentID, CourseID, Grade)
+
+2NF removes partial dependencies so the same student or course data is not repeated across rows.
+
+--- PAGE 4 ---
+# Third Normal Form (3NF) and Worked Example
+
+A table is in Third Normal Form (3NF) if it is already in 2NF and has no transitive dependency. A transitive dependency occurs when a non-key attribute depends on another non-key attribute instead of directly on the primary key (A -> B -> C).
+
+Worked Example:
+Unnormalized table: Emp(EmpID, EmpName, DeptID, DeptName, DeptCity).
+Step 1 (1NF): Every cell holds a single atomic value; EmpID is the primary key.
+Step 2 (2NF): Single-column primary key EmpID means no partial dependency exists.
+Step 3 (3NF): DeptName and DeptCity depend on DeptID (non-key), not directly on EmpID.
+Solution: Split into Employee(EmpID, EmpName, DeptID) and Department(DeptID, DeptName, DeptCity).
+
+BCNF note: Boyce-Codd Normal Form is a stricter version of 3NF where every determinant must be a candidate key.

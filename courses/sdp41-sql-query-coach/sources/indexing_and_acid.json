@@ -1,0 +1,22 @@
+[
+  {
+    "page": 1,
+    "topic": "Indexing",
+    "content": "A B-Tree index speeds up equality and range lookups (WHERE, ORDER BY, JOIN) from O(n) full table scans to O(log n) tree traversals. However, every extra index adds write overhead on INSERT, UPDATE, and DELETE operations."
+  },
+  {
+    "page": 2,
+    "topic": "Composite Index",
+    "content": "A composite index on (dept_id, hire_date) follows the leftmost prefix rule: it accelerates queries filtering on dept_id alone or both dept_id and hire_date, but not hire_date alone."
+  },
+  {
+    "page": 3,
+    "topic": "ACID Transactions",
+    "content": "ACID stands for Atomicity (all or nothing), Consistency (preserves integrity constraints), Isolation (concurrent transactions do not corrupt each other), and Durability (committed changes survive crashes)."
+  },
+  {
+    "page": 4,
+    "topic": "Isolation Levels",
+    "content": "SQL isolation levels from weakest to strongest are READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, and SERIALIZABLE. Higher isolation prevents anomalies such as dirty reads, non-repeatable reads, and phantom reads at the cost of concurrency."
+  }
+]

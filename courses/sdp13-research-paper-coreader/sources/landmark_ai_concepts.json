@@ -1,0 +1,17 @@
+[
+  {
+    "page": 1,
+    "topic": "Classic Landmark Idea — Attention",
+    "content": "Sequence-to-sequence models previously relied on sequential RNNs/LSTMs that bottlenecked parallel training. Replacing recurrence with pure self-attention unlocked massive GPU parallelism and shortened long-range dependency paths to O(1)."
+  },
+  {
+    "page": 2,
+    "topic": "Classic Landmark Idea — RAG",
+    "content": "Retrieval-Augmented Generation pairs a parametric language model with a non-parametric external vector index. Updating facts only requires re-indexing new documents rather than expensive full model retraining."
+  },
+  {
+    "page": 3,
+    "topic": "Limitations Section",
+    "content": "Always read the Limitations and Ethics section to identify out-of-distribution failure modes, bias risks, licensing restrictions, and compute bottlenecks before adopting a method in a real capstone or SDP project."
+  }
+]

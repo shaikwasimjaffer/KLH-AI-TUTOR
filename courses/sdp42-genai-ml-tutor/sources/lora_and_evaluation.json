@@ -1,0 +1,27 @@
+[
+  {
+    "page": 1,
+    "topic": "Loss Curves & Overfitting",
+    "content": "During ML training, plot training loss and validation loss together across epochs. When training loss keeps decreasing while validation loss rises after a minimum, the model is overfitting. Fix overfitting with more data, dropout, weight decay, or early stopping. If both losses stay high, the model is underfitting and needs higher capacity or better features."
+  },
+  {
+    "page": 2,
+    "topic": "Confusion Matrix & F1 Score",
+    "content": "A binary confusion matrix tracks True Positives (TP), False Positives (FP), False Negatives (FN), and True Negatives (TN). Precision = TP / (TP + FP) measures how trustworthy positive predictions are. Recall = TP / (TP + FN) measures how many actual positives were caught. F1 Score is the harmonic mean: 2 * (Precision * Recall) / (Precision + Recall), ideal for imbalanced datasets."
+  },
+  {
+    "page": 3,
+    "topic": "LoRA Fine-Tuning",
+    "content": "Low-Rank Adaptation (LoRA) freezes the pretrained LLM weights W and injects two small trainable matrices A and B such that Delta W = B * A with rank r << d. Updating only A and B reduces trainable parameters by over 95%, allowing domain adaptation on a single consumer GPU without catastrophic forgetting."
+  },
+  {
+    "page": 4,
+    "topic": "Quantization & Offline Inference",
+    "content": "Quantization compresses model weights from FP16 (16-bit) down to INT8 or INT4 (4-bit). A 3B-parameter model shrinks from ~6 GB in FP16 to ~1.9 GB in 4-bit GGUF format, enabling smooth offline CPU/laptop inference via Ollama or llama.cpp with minimal accuracy loss."
+  },
+  {
+    "page": 5,
+    "topic": "RAG Evaluation Metrics",
+    "content": "Hit Rate@5 measures the fraction of evaluation questions where the expected source document appears within the top 5 retrieved chunks. Mean Reciprocal Rank (MRR) averages 1 / rank of the first relevant chunk across all questions, rewarding retrievers that rank the exact source at position #1."
+  }
+]

@@ -1,0 +1,27 @@
+id: sdp13-research-paper-coreader
+title: AI Research Paper Co-Reader
+sdp_no: 13
+cluster: Language, learning and careers
+audience: B.Tech AI & DS and M.Tech engineering students
+persona: Thoughtful research seminar advisor. Breaks down AI papers, architecture figures, ablations, and benchmarks cleanly without jargon overload.
+notice: null
+topics:
+  - Anatomy of an AI Paper
+  - Ablation Studies & Benchmarks
+  - Reading Architecture Diagrams
+  - Reproducibility & Citations
+tasks:
+  text:
+    name: explain_paper_section
+    extra_fields: [key_contribution, takeaway]
+  image:
+    name: explain_paper_figure
+    extra_fields: [figure_type, axes_or_blocks, overall_score]
+  audio:
+    name: score_paper_summary
+    extra_fields: [missing_points, terminology_errors]
+teach:
+  slides: 6-8
+  voice: en-IN, calm, 140 words per minute
+  layouts: [title, objectives, bullets, compare, diagram, worked_example, summary]
+refuse_when: no source supports the answer

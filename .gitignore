@@ -1,0 +1,38 @@
+# Secrets — NEVER commit real API keys or .env files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data & generated media
+media/
+mongo_data/
+chroma_data/
+ollama_data/
+uploads/
+*.mp3
+*.wav
+*.onnx
+*.onnx.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

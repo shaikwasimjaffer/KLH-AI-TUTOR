@@ -1,0 +1,6 @@
+page,topic,sql_clause,explanation,common_mistake
+1,INNER JOIN,SELECT s.name c.title FROM students s INNER JOIN enrollments e ON s.id = e.student_id INNER JOIN courses c ON c.id = e.course_id,Returns only rows with matching keys in both joined tables.,Forgetting the ON condition creates an accidental Cartesian product.
+2,LEFT JOIN,SELECT s.name e.grade FROM students s LEFT JOIN enrollments e ON s.id = e.student_id,Returns all rows from the left table and matched rows from the right table with NULL when no match exists.,Filtering the right table in WHERE turns a LEFT JOIN into an INNER JOIN.
+3,GROUP BY and HAVING,SELECT dept_id COUNT(*) FROM employees GROUP BY dept_id HAVING COUNT(*) > 5,GROUP BY aggregates rows; HAVING filters aggregated groups after grouping.,Using aggregate functions like COUNT(*) inside WHERE instead of HAVING.
+4,Subqueries,SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees),A nested query computes an intermediate result used by the outer query.,Returning multiple rows from a scalar subquery when using = instead of IN.
+5,Window Functions,SELECT name dept_id RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk FROM employees,Computes rankings or running totals across related rows without collapsing them like GROUP BY.,Trying to filter on a window function alias directly in the WHERE clause.

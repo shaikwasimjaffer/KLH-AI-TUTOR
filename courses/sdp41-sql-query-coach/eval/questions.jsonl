@@ -1,0 +1,12 @@
+{"question": "What is the main rule of First Normal Form (1NF)?", "expected_file": "dbms_normalisation_notes.txt", "expected_page": 2}
+{"question": "What causes an insertion anomaly in a poorly designed table?", "expected_file": "dbms_normalisation_notes.txt", "expected_page": 1}
+{"question": "When does a partial dependency occur in Second Normal Form?", "expected_file": "dbms_normalisation_notes.txt", "expected_page": 3}
+{"question": "How do you fix the Enrollment table violation for 2NF?", "expected_file": "dbms_normalisation_notes.txt", "expected_page": 3}
+{"question": "What defines a transitive dependency in Third Normal Form (3NF)?", "expected_file": "dbms_normalisation_notes.txt", "expected_page": 4}
+{"question": "How does BCNF differ from 3NF?", "expected_file": "dbms_normalisation_notes.txt", "expected_page": 4}
+{"question": "What is the difference between INNER JOIN and LEFT JOIN?", "expected_file": "sql_joins_reference.csv", "expected_page": 1}
+{"question": "Why should you use HAVING instead of WHERE for COUNT(*)?", "expected_file": "sql_joins_reference.csv", "expected_page": 1}
+{"question": "What does a B-Tree index improve and what is its trade-off?", "expected_file": "indexing_and_acid.json", "expected_page": 1}
+{"question": "Explain the leftmost prefix rule for composite indexes.", "expected_file": "indexing_and_acid.json", "expected_page": 2}
+{"question": "What do the four letters in ACID stand for?", "expected_file": "indexing_and_acid.json", "expected_page": 3}
+{"question": "Which SQL isolation level prevents dirty reads, non-repeatable reads, and phantom reads?", "expected_file": "indexing_and_acid.json", "expected_page": 4}

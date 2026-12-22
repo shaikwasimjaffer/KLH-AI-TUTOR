@@ -1,0 +1,12 @@
+{"question": "What are the two golden rules for an ideal op-amp with negative feedback?", "expected_file": "electronics_lab_manual.txt", "expected_page": 1}
+{"question": "What is the voltage gain formula for an inverting op-amp amplifier?", "expected_file": "electronics_lab_manual.txt", "expected_page": 1}
+{"question": "Which group sizes are valid when simplifying a K-Map?", "expected_file": "electronics_lab_manual.txt", "expected_page": 2}
+{"question": "Which logic gates are called universal gates?", "expected_file": "electronics_lab_manual.txt", "expected_page": 2}
+{"question": "What is the main difference between BJT and MOSFET control mechanisms?", "expected_file": "electronics_lab_manual.txt", "expected_page": 3}
+{"question": "How must a multimeter be connected to measure DC current safely?", "expected_file": "lab_measurement_guide.csv", "expected_page": 2}
+{"question": "What mistake blows the multimeter fuse when measuring current?", "expected_file": "lab_measurement_guide.csv", "expected_page": 2}
+{"question": "How should a DIP IC be placed on a breadboard?", "expected_file": "lab_measurement_guide.csv", "expected_page": 4}
+{"question": "Why does an oscilloscope ground clip cause shorts if placed incorrectly?", "expected_file": "lab_measurement_guide.csv", "expected_page": 3}
+{"question": "What rule of thumb prevents loading effect in a voltage divider?", "expected_file": "circuit_troubleshooting.json", "expected_page": 1}
+{"question": "What percentage does a capacitor charge to after one RC time constant?", "expected_file": "circuit_troubleshooting.json", "expected_page": 2}
+{"question": "Why do engineers place a 0.1 uF ceramic capacitor near IC power pins?", "expected_file": "circuit_troubleshooting.json", "expected_page": 3}

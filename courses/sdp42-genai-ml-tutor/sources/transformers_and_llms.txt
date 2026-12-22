@@ -1,0 +1,39 @@
+--- PAGE 1 ---
+# Tokenization, Embeddings, and Context Windows
+
+Modern Large Language Models (LLMs) do not read raw characters or whole words directly. A tokenizer (such as Byte Pair Encoding or BPE) splits text into subword tokens so common words stay intact while rare engineering terms split cleanly into reusable fragments.
+
+Each token ID maps to a dense vector called an embedding. Similar semantic concepts cluster closely in embedding space, enabling cosine similarity search and semantic retrieval.
+
+The context window is the maximum number of tokens (input prompt + retrieved context + generated output) an LLM can attend to in a single forward pass. Long contexts improve document coverage but increase attention memory cost quadratically unless optimized.
+
+--- PAGE 2 ---
+# Scaled Dot-Product Self-Attention
+
+Self-attention lets every token weigh how relevant every other token is when constructing its contextual representation. From each input embedding matrix X, the model projects three matrices: Query (Q), Key (K), and Value (V).
+
+Core equation: Attention(Q, K, V) = softmax((Q * K^T) / sqrt(d_k)) * V.
+
+Why divide by sqrt(d_k)? When the key dimension d_k is large, dot products grow large in magnitude, pushing softmax into flat regions with tiny gradients. Scaling by 1 / sqrt(d_k) keeps variance near 1 and stabilizes backpropagation during training.
+
+In causal decoder-only LLMs (used for text generation), a triangular causal mask sets future token scores to negative infinity before softmax so a token can only attend to past and present tokens.
+
+--- PAGE 3 ---
+# Multi-Head Attention, Feed-Forward Blocks, and Positional Encoding
+
+Instead of running one big attention pass, Multi-Head Attention splits Q, K, and V across h parallel heads (each with dimension d_k = d_model / h). Different heads specialize in syntax, coreference, code indentation, or factual associations simultaneously.
+
+Because self-attention is permutation-invariant, Transformers inject token order using Positional Encodings (sinusoidal, learned, or Rotary Position Embeddings / RoPE).
+
+Each Transformer layer wraps Multi-Head Attention and a position-wise Feed-Forward Network (FFN) with residual skip connections and Layer Normalization (RMSNorm in modern LLMs). Residual connections prevent vanishing gradients in deep networks.
+
+--- PAGE 4 ---
+# Autoregressive Decoding, Temperature, and KV Cache
+
+Decoder-only LLMs generate text one token at a time: given previous tokens, the model outputs a probability distribution over the vocabulary, selects the next token, appends it, and repeats until an end-of-sequence token appears.
+
+Decoding controls:
+- Temperature = 0 (greedy): deterministic, best for JSON schemas, SQL, and factual RAG answers.
+- Temperature 0.7-1.0 + Top-p (nucleus sampling): diverse phrasing, useful for brainstorming and open-ended writing.
+
+KV Cache optimization: during token-by-token generation, keys and values for all earlier tokens never change. Caching them avoids recomputing past K and V matrices at every step, dramatically reducing inference latency.

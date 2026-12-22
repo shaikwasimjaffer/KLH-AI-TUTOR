@@ -1,0 +1,23 @@
+--- PAGE 1 ---
+# Anatomy of an Engineering and AI Research Paper
+
+Most peer-reviewed AI papers follow a consistent structure: Abstract, Introduction, Related Work, Methodology (Architecture), Experimental Setup, Results & Ablation Studies, Limitations, and Conclusion.
+
+Effective three-pass reading method:
+- Pass 1 (5 min): Read title, abstract, section headings, figures, and conclusion to grasp the core claim.
+- Pass 2 (30 min): Study architecture diagrams, equations, and benchmark tables while skipping dense proofs.
+- Pass 3 (deep dive): Re-derive equations, inspect assumptions, and check whether the evaluation truly supports the claims.
+
+--- PAGE 2 ---
+# Reading Benchmark Tables and Ablation Studies
+
+A benchmark table compares the proposed model against strong baselines under identical datasets, splits, and metrics (for example accuracy, F1, latency, BLEU, Hit Rate@5, or MRR). Watch for bold numbers lacking confidence intervals or unfair parameter budgets.
+
+An ablation study removes or swaps one component at a time (such as positional encoding, LoRA rank, or chunk overlap) while keeping everything else fixed. If removing a module causes a sharp metric drop, that module genuinely contributes to the result.
+
+--- PAGE 3 ---
+# Reproducibility, Baselines, and Grounded Citations
+
+Strong engineering research explicitly reports hyperparameters, dataset licences, random seeds, compute hardware, model sizes, and failure cases. A paper that hides failed examples or cherry-picks outputs is difficult to reproduce in production.
+
+Always distinguish between what a paper actually proved on its tested dataset versus broader hype. When citing a paper, include author(s), year, venue, title, and exact section, table, or figure number.

@@ -1,0 +1,5 @@
+page,instrument,measurement,procedure,common_mistake
+1,Digital Multimeter,DC Voltage,Connect probes in parallel across the load with range set above expected voltage.,Connecting the meter in series or leaving leads in the current jack when measuring voltage.
+2,Digital Multimeter,DC Current,Break the circuit and insert the meter in series with the load.,Connecting an ammeter directly in parallel across the power supply blows the fuse.
+3,Oscilloscope (DSO),Peak-to-Peak & Frequency,Attach probe tip to signal node and ground clip strictly to circuit ground; set trigger edge.,Clipping probe ground to a non-ground high-voltage node creates a short circuit.
+4,Breadboard,Circuit Wiring,Remember top/bottom power rails run horizontally while 5-hole terminal strips connect vertically.,Placing DIP ICs across the same vertical strip instead of straddling the center trench.

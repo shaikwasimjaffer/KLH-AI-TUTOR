@@ -1,0 +1,83 @@
+.admin-console .topbar select {
+  max-width: 100%;
+}
+
+.admin-stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.admin-stack > .two-col > .card,
+.admin-table {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.admin-card-header,
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-card-header {
+  justify-content: space-between;
+}
+
+.admin-table .admin-card-header {
+  margin-bottom: 0.7rem;
+}
+
+.admin-card-header h3,
+.admin-form h3 {
+  color: var(--navy);
+  margin: 0;
+}
+
+.admin-muted,
+.admin-form p {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.admin-cloud {
+  margin-top: 0.8rem;
+}
+
+.admin-form {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.admin-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.admin-form p,
+.admin-topics {
+  margin: 0;
+}
+
+.admin-topics {
+  padding-left: 1.1rem;
+}
+
+.admin-yaml {
+  font-family: Consolas, monospace;
+  resize: vertical;
+}
+
+.admin-table button[aria-pressed="true"] {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+@media (max-width: 800px) {
+  .admin-stack > .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,5 @@
+page,figure_type,what_to_inspect,red_flag,engineering_takeaway
+1,Architecture Diagram,Input/output tensor shapes attention arrows residual skip connections and frozen vs trainable blocks.,Missing dimension labels or unclear data flow between encoder and decoder.,Trace one single token or image from input to output before reading the math.
+2,Training Loss Curve,Convergence speed gap between training and validation loss and stability spikes.,Plotting only training loss without a validation curve.,A widening gap indicates overfitting; apply regularization or early stopping.
+3,Scaling Law Plot,Log-log axes slope comparing compute parameters dataset size and perplexity.,Linear axis hiding diminishing returns at large model scales.,Use scaling trends to budget offline vs cloud model size realistically.
+4,Latency vs Accuracy Pareto Plot,Frontier models offering the best accuracy for a target millisecond budget.,Comparing models evaluated on different GPUs or batch sizes.,Always pick models on the Pareto frontier matching deployment hardware.
